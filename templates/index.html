@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ミニWebアプリ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>挨拶アプリ</h1>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="名前を入力">
+
+    <button type="submit" name="action" value="send">
+        送信
+    </button>
+
+    <button type="submit" name="action" value="clear">
+        履歴を削除
+    </button>
+</form>
+
+{% if history %}
+    <hr>
+    <h3>これまでの入力</h3>
+    <ul>
+        {% for item in history %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+<form method="POST">
+    <button name="clear" value="1" type="submit">
+        履歴を削除
+    </button>
+</form>
+
+    </div>
+</body>
+</html>
